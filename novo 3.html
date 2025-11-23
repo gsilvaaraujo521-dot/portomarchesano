@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Site Futurista de Jogos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #050510;
+            color: #fff;
+        }
+
+        header {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #0ff;
+            z-index: 10;
+        }
+
+        nav a {
+            margin: 0 20px;
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .section {
+            display: none;
+            padding: 40px;
+            animation: fade .4s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            background: #0a0a1a;
+            border: 2px solid #0ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: #09f;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .hero {
+            background: url("https://wallpapercave.com/wp/wp4676581.jpg") center/cover no-repeat;
+            padding: 120px 20px;
+            text-align: center;
+            border-bottom: 2px solid #0ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #0ff;
+            margin-top: 40px;
+        }
+    </style>
+
+    <script>
+        function showPage(pageId) {
+            const sections = document.querySelectorAll(".section");
+            sections.forEach(sec => sec.classList.remove("active"));
+            document.getElementById(pageId).classList.add("active");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            showPage('inicio'); 
+        });
+    </script>
+
+</head>
+<body>
+
+<header>
+    <nav>
+        <a onclick="showPage('inicio')">Início</a>
+        <a onclick="showPage('consoles')">Consoles</a>
+        <a onclick="showPage('reviews')">Reviews</a>
+        <a onclick="showPage('galeria')">Galeria</a>
+        <a onclick="showPage('contato')">Contato</a>
+    </nav>
+</header>
+
+<!-- ❇ PÁGINA INÍCIO -->
+<div class="hero section active" id="inicio">
+    <h1>Bem-vindo ao Mundo dos Jogos Futuristas</h1>
+    <p>Explore consoles, jogos e análises em um estilo cyberpunk!</p>
+</div>
+
+<section class="section" id="inicio">
+    <h2>Destaques Futuristas</h2>
+
+    <div class="card">
+        <h3>PlayStation 5</h3>
+        <img src="https://cdn.mos.cms.futurecdn.net/8xX5mG6yOD87o5iVbQJu9E.jpg">
+        <p>Velocidade máxima e gráficos impressionantes.</p>
+    </div>
+
+    <div class="card">
+        <h3>Xbox Series X</h3>
+        <img src="https://i.blogs.es/9a90c1/xboxseriesx/450_1000.jpg">
+        <p>Poder absoluto com 12 teraflops de desempenho.</p>
+    </div>
+</section>
+
+<!-- ❇ PÁGINA CONSOLES -->
+<section class="section" id="consoles">
+    <h1>Consoles Futuristas</h1>
+
+    <div class="card">
+        <h2>PlayStation 5</h2>
+        <img src="https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-horizontal">
+        <p>Com SSD ultrarrápido e Ray Tracing, o PS5 entrega imersão completa.</p>
+    </div>
+
+    <div class="card">
+        <h2>Xbox Series X</h2>
+        <img src="https://cdn.mos.cms.futurecdn.net/rsHhDbh5t50ybZ0SqnXwCk.jpg">
+        <p>O console mais poderoso de sua geração.</p>
+    </div>
+</section>
+
+<!-- ❇ PÁGINA REVIEWS -->
+<section class="section" id="reviews">
+    <h1>Reviews de Jogos</h1>
+
+    <div class="card">
+        <h2>Cyberpunk 2077</h2>
+        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg">
+        <p>Mundo aberto incrível e cheio de vida.</p>
+        <strong>Nota: 9/10</strong>
+    </div>
+
+    <div class="card">
+        <h2>God of War Ragnarok</h2>
+        <img src="https://share.google/images/7T3OMD73jOXKjq77v.png>
+        <p>História emocionante e gráficos espetaculares.</p>
+        <strong>Nota: 10/10</strong>
+    </div>
+</section>
+
+<!-- ❇ PÁGINA GALERIA -->
+<section class="section" id="galeria">
+    <h1>Galeria Futurista</h1>
+
+    <div class="card">
+        <img src="https://wallpapercave.com/wp/wp4676581.jpg">
+    </div>
+
+    <div class="card">
+        <img src="https://wallpapercave.com/wp/wp7453154.jpg">
+    </div>
+
+    <div class="card">
+        <img src="https://wallpaperaccess.com/full/2109973.jpg">
+    </div>
+</section>
+
+<!-- ❇ PÁGINA CONTATO -->
+<section class="section" id="contato">
+    <h1>Contato</h1>
+
+    <div class="card">
+        <p>Email: gabriel.araujo@alunoeadcolegioportomarchesano.com.br</p>
+        <p>Instagram: @bolha_mc</p>
+        <p>WhatsApp: (11) 920341486</p>
+    </div>
+</section>
+
+<footer>
+    © 2025 • Site Futurista de Jogos
+</footer>
+
+</body>
+</html>
